@@ -27,8 +27,19 @@
     const box = HW.$('#heroDust'); if (!box || box.children.length) return;
     const r = (a, b) => (a + Math.random() * (b - a)).toFixed(2);
     let h = '';
-    for (let i = 0; i < 14; i++) h += `<i style="left:${r(4, 96)}%;--s:${r(2, 4)}px;--d:${r(10, 18)}s;--l:${r(-18, 0)}s;--o:${r(.3, .65)};--x:${r(-30, 30)}px"></i>`;
+    for (let i = 0; i < 28; i++) h += `<i style="left:${r(2, 98)}%;--s:${r(3, 7)}px;--d:${r(6, 12)}s;--l:${r(-12, 0)}s;--o:${r(.55, .95)};--x:${r(-60, 60)}px;--t:${r(1.6, 3.2)}s"></i>`;
     box.innerHTML = h;
+  }
+
+  /* ---- cinematic background: slow-zoom car photos that cross-fade behind the logo (only while the built-in logo hero is used) ---- */
+  function slides() {
+    const bg = HW.$('.hero__bg'); if (!bg || document.documentElement.classList.contains('hero-custom') || HW.$('.hero__slides')) return;
+    const ids = ['polish', 'ppf', 'thermal', 'wheels'], list = ids.map((id) => HW.CATS.find((c) => c.id === id)).filter((c) => c && c.img);
+    if (!list.length) return;
+    const box = document.createElement('div'); box.className = 'hero__slides'; box.setAttribute('aria-hidden', 'true');
+    box.innerHTML = list.map((c, i) => `<img src="${c.img}" alt="" style="--i:${i};--n:${list.length}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async">`).join('');
+    box.style.setProperty('--cycle', list.length * 6 + 's');
+    bg.parentElement.insertBefore(box, bg.nextSibling);
   }
 
   /* ---- pointer glow + tilt on the hero ---- */
@@ -37,7 +48,7 @@
     let raf = 0, px = .5, py = .5;
     hero.addEventListener('pointermove', (e) => {
       const r = hero.getBoundingClientRect(); px = (e.clientX - r.left) / r.width; py = (e.clientY - r.top) / r.height;
-      if (!raf) raf = requestAnimationFrame(() => { raf = 0; hero.style.setProperty('--mx', (px * 100).toFixed(1) + '%'); hero.style.setProperty('--my', (py * 100).toFixed(1) + '%'); hero.style.setProperty('--tx', ((px - .5) * 2).toFixed(3)); hero.style.setProperty('--ty', ((py - .5) * 2).toFixed(3)); });
+      if (!raf) raf = requestAnimationFrame(() => { raf = 0; hero.style.setProperty('--mx', (px * 100).toFixed(1) + '%'); hero.style.setProperty('--my', (py * 100).toFixed(1) + '%'); hero.style.setProperty('--tx', ((px - .5) * 2).toFixed(3)); hero.style.setProperty('--ty', ((py - .5) * 2).toFixed(3)); hero.classList.add('is-aiming'); });
     });
     hero.addEventListener('pointerleave', () => { hero.style.setProperty('--tx', 0); hero.style.setProperty('--ty', 0); });
   }
@@ -94,7 +105,7 @@
   const draw = () => {
     ticker();
     if (reduce) return;
-    dust(); pointer(); tilt();
+    slides(); dust(); pointer(); tilt();
     const hero = HW.$('.hero__stats');
     if (hero && !hero.dataset.counted) {
       hero.dataset.counted = '1';
