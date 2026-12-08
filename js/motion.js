@@ -25,11 +25,10 @@
   /* ---- dust: a few gold specks drifting up behind the hero ---- */
   function dust() {
     const box = HW.$('#heroDust'); if (!box || box.children.length) return;
+    const r = (a, b) => (a + Math.random() * (b - a)).toFixed(2);
     let h = '';
-    for (let i = 0; i < 16; i++) {
-      const r = (a, b) => (a + Math.random() * (b - a)).toFixed(2);
-      h += `<i style="left:${r(2, 98)}%;--s:${r(2, 5)}px;--d:${r(9, 18)}s;--l:${r(-18, 0)}s;--o:${r(.25, .7)};--x:${r(-40, 40)}px"></i>`;
-    }
+    for (let i = 0; i < 22; i++) h += `<i style="left:${r(2, 98)}%;--s:${r(3, 7)}px;--d:${r(7, 14)}s;--l:${r(-14, 0)}s;--o:${r(.5, .95)};--x:${r(-50, 50)}px"></i>`;
+    for (let i = 0; i < 9; i++) h += `<b style="top:${r(12, 88)}%;--w:${r(160, 420)}px;--sd:${r(1.6, 3.4)}s;--sl:${r(0, 5)}s"></b>`;
     box.innerHTML = h;
   }
 
@@ -42,6 +41,21 @@
       if (!raf) raf = requestAnimationFrame(() => { raf = 0; hero.style.setProperty('--mx', (px * 100).toFixed(1) + '%'); hero.style.setProperty('--my', (py * 100).toFixed(1) + '%'); hero.style.setProperty('--tx', ((px - .5) * 2).toFixed(3)); hero.style.setProperty('--ty', ((py - .5) * 2).toFixed(3)); });
     });
     hero.addEventListener('pointerleave', () => { hero.style.setProperty('--tx', 0); hero.style.setProperty('--ty', 0); });
+  }
+
+  /* ---- tilt + glare on category and product cards (mouse only) ---- */
+  function tilt() {
+    if (!fine || window.__hwTilt) return; window.__hwTilt = true;
+    let cur = null;
+    document.addEventListener('pointermove', (e) => {
+      const el = e.target.closest && e.target.closest('.cat, #featuredGrid .card');
+      if (cur && cur !== el) { cur.classList.remove('tilt'); cur.style.removeProperty('--rx'); cur.style.removeProperty('--ry'); }
+      cur = el; if (!el) return;
+      const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      el.classList.add('tilt'); el.style.setProperty('--rx', ((.5 - py) * 10).toFixed(2) + 'deg'); el.style.setProperty('--ry', ((px - .5) * 12).toFixed(2) + 'deg');
+      el.style.setProperty('--gx', (px * 100).toFixed(0) + '%'); el.style.setProperty('--gy', (py * 100).toFixed(0) + '%');
+    });
+    document.addEventListener('pointerleave', () => { if (cur) cur.classList.remove('tilt'); }, true);
   }
 
   /* ---- count-up numbers ---- */
@@ -81,7 +95,7 @@
   const draw = () => {
     ticker();
     if (reduce) return;
-    dust(); pointer();
+    dust(); pointer(); tilt();
     const hero = HW.$('.hero__stats');
     if (hero && !hero.dataset.counted) {
       hero.dataset.counted = '1';
