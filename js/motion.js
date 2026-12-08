@@ -34,6 +34,14 @@
     box.innerHTML = h;
   }
 
+  /* ---- gold fog: big soft gold clouds that drift slowly across the hero background ---- */
+  function fog() {
+    const dust = HW.$('#heroDust'); if (!dust || HW.$('.hero__fog')) return;
+    const box = document.createElement('div'); box.className = 'hero__fog'; box.setAttribute('aria-hidden', 'true');
+    box.innerHTML = [0, 1, 2, 3].map((i) => `<u style="--i:${i}"></u>`).join('');
+    dust.parentElement.insertBefore(box, dust);
+  }
+
   /* ---- pointer glow + tilt on the hero ---- */
   function pointer() {
     const hero = HW.$('.hero'); if (!hero || !fine) return;
@@ -105,7 +113,7 @@
   const draw = () => {
     ticker();
     if (reduce) { chip(); return; }
-    dust(); pointer(); tilt();
+    fog(); dust(); pointer(); tilt();
     const hero = HW.$('.hero__stats');
     if (hero && !hero.dataset.counted) {
       hero.dataset.counted = '1';
