@@ -27,8 +27,7 @@
     const box = HW.$('#heroDust'); if (!box || box.children.length) return;
     const r = (a, b) => (a + Math.random() * (b - a)).toFixed(2);
     let h = '';
-    for (let i = 0; i < 22; i++) h += `<i style="left:${r(2, 98)}%;--s:${r(3, 7)}px;--d:${r(7, 14)}s;--l:${r(-14, 0)}s;--o:${r(.5, .95)};--x:${r(-50, 50)}px"></i>`;
-    for (let i = 0; i < 9; i++) h += `<b style="top:${r(12, 88)}%;--w:${r(160, 420)}px;--sd:${r(1.6, 3.4)}s;--sl:${r(0, 5)}s"></b>`;
+    for (let i = 0; i < 14; i++) h += `<i style="left:${r(4, 96)}%;--s:${r(2, 4)}px;--d:${r(10, 18)}s;--l:${r(-18, 0)}s;--o:${r(.3, .65)};--x:${r(-30, 30)}px"></i>`;
     box.innerHTML = h;
   }
 
