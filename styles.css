@@ -1046,7 +1046,7 @@ body[data-page="home"] .hero__logo::before{mix-blend-mode:normal;background:line
 @media (prefers-reduced-motion:reduce){html:not(.motion-on) .hero__bg::before,html:not(.motion-on) .hero__bg::after{animation:none !important}}
 
 /* ===== V5 build 4: three clearly visible hero effects ===== */
-.hero__bg{z-index:0}.hero__dust{z-index:1}.hero__inner{z-index:2}
+.hero__bg{z-index:0}.hero__fog{z-index:0}.hero__dust{z-index:1}.hero__inner{z-index:2}
 /* 2) interactive: the logo tilts in 3D toward the mouse, a glow follows it; on touch screens it sways by itself */
 body[data-page="home"] .hero__logo{perspective:900px}
 body[data-page="home"] .hero__logo>img{transition:transform .35s ease-out;transform:translate3d(calc(var(--tx) * 24px),calc(var(--ty) * 16px),0) rotateY(calc(var(--tx) * 14deg)) rotateX(calc(var(--ty) * -9deg))}
@@ -1069,3 +1069,15 @@ body[data-page="home"] .hero__logo::before{background:linear-gradient(105deg,tra
   html:not(.motion-on) body[data-page="home"] .hero__logo>img,html:not(.motion-on) body[data-page="home"] .hero__logo::before,html:not(.motion-on) body[data-page="home"] .hero__logo::after,html:not(.motion-on) .hero__bg::before,html:not(.motion-on) .hero__bg::after{animation:none !important}
   html:not(.motion-on) body[data-page="home"] .hero__logo>img{transition:none;transform:none}
 }
+
+/* ---- V5 build 7: gold fog drifting behind the logo ---- */
+.hero__fog{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hero__fog u{position:absolute;display:block;width:60vw;max-width:780px;aspect-ratio:1.5;border-radius:50%;filter:blur(64px);background:radial-gradient(closest-side,rgba(230,190,95,.5),rgba(201,162,75,.22) 55%,transparent);will-change:transform;animation:hw-fog 38s ease-in-out infinite alternate}
+.hero__fog u:nth-child(1){left:-25%;top:-15%;animation-duration:34s}
+.hero__fog u:nth-child(2){left:30%;top:25%;width:70vw;animation-duration:46s;animation-delay:-14s;opacity:.8}
+.hero__fog u:nth-child(3){left:60%;top:-20%;animation-duration:40s;animation-delay:-26s;opacity:.7}
+.hero__fog u:nth-child(4){left:5%;top:45%;width:50vw;animation-duration:52s;animation-delay:-8s;opacity:.65}
+@keyframes hw-fog{0%{transform:translate3d(-14%,6%,0) scale(1)}50%{transform:translate3d(10%,-10%,0) scale(1.2)}100%{transform:translate3d(32%,8%,0) scale(.95)}}
+:root[data-theme="light"] .hero__fog{opacity:.55}
+@media (max-width:600px){.hero__fog u:nth-child(n+3){display:none}.hero__fog u{filter:blur(44px)}}
+@media (prefers-reduced-motion:reduce){html:not(.motion-on) .hero__fog{display:none}}
