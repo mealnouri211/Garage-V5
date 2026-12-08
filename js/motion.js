@@ -2,7 +2,10 @@
    reveal-on-scroll and a thin scroll bar. Everything is switched off for people who asked their device for less motion. */
 (() => {
   const HW = window.HW;
-  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const override = (() => { try { return localStorage.getItem('hw_motion') === 'on'; } catch { return false; } })();
+  if (override) document.documentElement.classList.add('motion-on');
+  const deviceReduces = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const reduce = deviceReduces && !override;
   const fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   /* ---- ticker: trust points and categories, one band that slowly slides ---- */
@@ -102,9 +105,17 @@
   }
 
   /* HW.boot keeps only one render function (home.js), so this runs after it by wrapping HW.refresh. */
+  /* The device asks for reduced motion: say so, and let the owner play the effects anyway. */
+  function chip() {
+    const hero = HW.$('.hero'); if (!hero || HW.$('.motion-chip')) return;
+    const d = document.createElement('div'); d.className = 'motion-chip';
+    d.innerHTML = `<span>${HW.t('motion_note')}</span><button type="button">${HW.t('motion_on')}</button>`;
+    d.querySelector('button').onclick = () => { try { localStorage.setItem('hw_motion', 'on'); } catch { /* ignore */ } location.reload(); };
+    hero.appendChild(d);
+  }
   const draw = () => {
     ticker();
-    if (reduce) return;
+    if (reduce) { chip(); return; }
     slides(); dust(); pointer(); tilt();
     const hero = HW.$('.hero__stats');
     if (hero && !hero.dataset.counted) {
