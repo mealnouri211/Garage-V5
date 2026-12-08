@@ -377,7 +377,7 @@
 
   function paintBar() {
     HW.$('#adminBar').innerHTML = `<div class="container container--wide adminbar__in">
-      <a class="adminbar__brand" href="index.html" title="${HW.t('a_view_site')}"><img class="logo--dark" src="assets/logo.png" alt="" width="36" height="36"><img class="logo--light" src="assets/logo-light.png" alt="" width="36" height="36"><b>${HW.t('a_title')}</b>${HW.CONFIG.demoMode ? '<span class="demo-pill">DEMO</span>' : ''}<small class="build">V5.0 · build 2</small></a>
+      <a class="adminbar__brand" href="index.html" title="${HW.t('a_view_site')}"><img class="logo--dark" src="assets/logo.png" alt="" width="36" height="36"><img class="logo--light" src="assets/logo-light.png" alt="" width="36" height="36"><b>${HW.t('a_title')}</b>${HW.CONFIG.demoMode ? '<span class="demo-pill">DEMO</span>' : ''}<small class="build">V5.0 · build 3</small></a>
       <span class="adminbar__act"><button class="icon-btn" data-act="a-theme" aria-label="${HW.t('theme')}" title="${HW.t('theme')}">${SUN}</button>
       <button class="lang-btn" data-act="a-lang">${HW.lang === 'ar' ? 'EN' : 'عربي'}</button>
       <button class="btn btn--ghost" data-act="logout">${HW.t('logout')}</button></span></div>`;
