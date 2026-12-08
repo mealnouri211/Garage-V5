@@ -89,7 +89,7 @@ After you publish: add the site to Google Search Console and submit `sitemap.xml
 - No VAT line: Kuwait has none. Payments are recorded in full (no part-payments or deposits yet).
 
 
-## V5.0 (build 1)
+## V5.0 (build 2)
 
 - **Back office tabs scroll**: when the tabs do not fit the screen they slide sideways with the mouse wheel, by dragging, with a finger or the thin gold bar; fading edges show there is more; the strip keeps its place when you click a tab.
 - **Cameras removed everywhere**: customer tracker, checkout consent box, staff board button, owner settings, store, config, backend schema (`camera_consent` column and `p_camera` argument), texts, styles and `js/camera.js`. Old browser data that still has camera fields is simply ignored.
