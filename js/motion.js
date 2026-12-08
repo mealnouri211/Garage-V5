@@ -34,17 +34,6 @@
     box.innerHTML = h;
   }
 
-  /* ---- cinematic background: slow-zoom car photos that cross-fade behind the logo (only while the built-in logo hero is used) ---- */
-  function slides() {
-    const bg = HW.$('.hero__bg'); if (!bg || document.documentElement.classList.contains('hero-custom') || HW.$('.hero__slides')) return;
-    const ids = ['polish', 'ppf', 'thermal', 'wheels'], list = ids.map((id) => HW.CATS.find((c) => c.id === id)).filter((c) => c && c.img);
-    if (!list.length) return;
-    const box = document.createElement('div'); box.className = 'hero__slides'; box.setAttribute('aria-hidden', 'true');
-    box.innerHTML = list.map((c, i) => `<img src="${c.img}" alt="" style="--i:${i};--n:${list.length}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async">`).join('');
-    box.style.setProperty('--cycle', list.length * 6 + 's');
-    bg.parentElement.insertBefore(box, bg.nextSibling);
-  }
-
   /* ---- pointer glow + tilt on the hero ---- */
   function pointer() {
     const hero = HW.$('.hero'); if (!hero || !fine) return;
@@ -116,7 +105,7 @@
   const draw = () => {
     ticker();
     if (reduce) { chip(); return; }
-    slides(); dust(); pointer(); tilt();
+    dust(); pointer(); tilt();
     const hero = HW.$('.hero__stats');
     if (hero && !hero.dataset.counted) {
       hero.dataset.counted = '1';

@@ -1046,13 +1046,7 @@ body[data-page="home"] .hero__logo::before{mix-blend-mode:normal;background:line
 @media (prefers-reduced-motion:reduce){html:not(.motion-on) .hero__bg::before,html:not(.motion-on) .hero__bg::after{animation:none !important}}
 
 /* ===== V5 build 4: three clearly visible hero effects ===== */
-/* 1) cinematic photos: slow zoom + cross-fade, dimmed so the text stays readable */
-.hero__slides{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.hero__slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform-origin:50% 55%;animation:hw-slide var(--cycle,24s) linear calc(var(--i) * 6s - 1s) infinite}
-@keyframes hw-slide{0%{opacity:0;transform:scale(1.04)}4%{opacity:1}26%{opacity:1}31%{opacity:0;transform:scale(1.2)}100%{opacity:0;transform:scale(1.2)}}
-.hero__slides::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,.62),rgba(10,10,11,.8)),radial-gradient(70% 80% at 30% 50%,rgba(10,10,11,.25),rgba(10,10,11,.7))}
-:root[data-theme="light"] .hero__slides::after{background:linear-gradient(180deg,rgba(250,248,243,.8),rgba(250,248,243,.9))}
-.hero__bg{z-index:0}.hero__slides{z-index:0}.hero__dust{z-index:1}.hero__inner{z-index:2}
+.hero__bg{z-index:0}.hero__dust{z-index:1}.hero__inner{z-index:2}
 /* 2) interactive: the logo tilts in 3D toward the mouse, a glow follows it; on touch screens it sways by itself */
 body[data-page="home"] .hero__logo{perspective:900px}
 body[data-page="home"] .hero__logo>img{transition:transform .35s ease-out;transform:translate3d(calc(var(--tx) * 24px),calc(var(--ty) * 16px),0) rotateY(calc(var(--tx) * 14deg)) rotateX(calc(var(--ty) * -9deg))}
@@ -1068,8 +1062,6 @@ body[data-page="home"] .hero__logo>img{transition:transform .35s ease-out;transf
 body[data-page="home"] .hero__logo::before{background:linear-gradient(105deg,transparent 36%,rgba(255,244,200,1) 50%,transparent 64%) 170% 0/260% 100% no-repeat;mix-blend-mode:screen;animation:hw-sweep 4s 1.6s cubic-bezier(.5,0,.2,1) infinite}
 @keyframes hw-sweep{0%{background-position:170% 0}40%,100%{background-position:-70% 0}}
 @media (max-width:600px){.hero__dust i:nth-child(n+19){display:none}}
-@media (prefers-reduced-motion:reduce){html:not(.motion-on) .hero__slides img{animation:none !important}html:not(.motion-on) .hero__slides img:first-child{opacity:1}html:not(.motion-on) body[data-page="home"] .hero__logo>img{transition:none}}
-
 /* ---- motion override: shown only when the device asks for reduced motion ---- */
 .motion-chip{position:absolute;z-index:3;inset-inline-start:1.2rem;top:1rem;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;background:var(--card);border:1px solid var(--gold);border-radius:999px;padding:.4rem .5rem .4rem 1rem;font-size:.82rem;color:var(--muted);max-width:calc(100% - 2.4rem)}
 .motion-chip button{background:var(--gold);color:#111;border-radius:999px;font-weight:800;padding:.35rem .9rem;min-height:34px}

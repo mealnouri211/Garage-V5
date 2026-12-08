@@ -64,12 +64,7 @@ with sync_playwright() as p:
     ok(moved>=4,'dust particles visibly rise (%d of 8 moved >25px in 1s)'%moved)
     op=pg.evaluate("[...document.querySelectorAll('.hero__dust i')].filter(e=>parseFloat(getComputedStyle(e).opacity)>.3).length")
     ok(op>=8,'dust is bright enough to see (%d particles above 30%% opacity)'%op)
-    ok(pg.locator('.hero__slides img').count()>=3,'cinematic photo slides built')
-    ops=[]
-    for i in range(7):
-        ops.append(pg.evaluate("[...document.querySelectorAll('.hero__slides img')].map(e=>+parseFloat(getComputedStyle(e).opacity).toFixed(1))")); pg.wait_for_timeout(1000)
-    lead=set(max(range(len(o)),key=lambda k:o[k]) for o in ops)
-    ok(len(lead)>=2,'background photos cross-fade (leading slide changed: %s)'%sorted(lead))
+    ok(pg.locator('.hero__slides').count()==0,'no photo slideshow behind the logo (gold dust only)')
     tf=lambda: pg.evaluate("getComputedStyle(document.querySelector('.hero__logo>img:not([style*=none])')||document.querySelector('.hero__logo>img')).transform")
     h=pg.evaluate("(()=>{const r=document.querySelector('.hero').getBoundingClientRect();return [r.x,r.y,r.width,r.height]})()")
     pg.mouse.move(h[0]+60,h[1]+h[3]/2); pg.wait_for_timeout(700); t1=pg.evaluate("[...document.querySelectorAll('.hero__logo>img')].map(e=>getComputedStyle(e).transform).join('|')")
@@ -91,7 +86,7 @@ with sync_playwright() as p:
     ok(pg.is_visible('.motion-chip button'),'reduced motion: "Play effects" button is shown')
     pg.screenshot(path='/tmp/a/chip.png')
     pg.click('.motion-chip button'); pg.wait_for_selector('.hero__dust i',timeout=8000); pg.wait_for_timeout(1500)
-    ok(pg.locator('.hero__slides img').count()>=3 and pg.locator('.motion-chip').count()==0,'after clicking, photos and dust appear and the note goes away')
+    ok(pg.locator('.hero__slides').count()==0 and pg.locator('.motion-chip').count()==0,'after clicking, dust appears and the note goes away')
     a=pg.evaluate("[...document.querySelectorAll('.hero__dust i')].slice(0,8).map(e=>e.getBoundingClientRect().y)"); pg.wait_for_timeout(1000); z=pg.evaluate("[...document.querySelectorAll('.hero__dust i')].slice(0,8).map(e=>e.getBoundingClientRect().y)")
     ok(sum(1 for i in range(8) if abs(a[i]-z[i])>25)>=4,'after clicking, dust rises even though the device says reduce motion')
     pg.reload(); pg.wait_for_selector('.hero__dust i',timeout=8000); ok(True,'choice is remembered after reload')
