@@ -229,7 +229,7 @@
     chat_human: 'تفضل بالتواصل معنا مباشرة:', chat_dont_get: 'لم أفهم تماماً. يمكنك البدء من جديد أو الاتصال بنا.',
     /* home */
     home_quote_t: 'اعرف سعر خدمتك لسيارتك في ثوانٍ', home_quote_p: 'اختر الماركة والموديل، فنعرض لك السعر الدقيق والمدة لكل خدمة.',
-    home_tick1: 'السعر الدقيق لسيارتك', home_tick2: 'المدة المتوقعة لكل خدمة', home_tick3: 'احجز وقتك بدون اتصال', scroll_progress: 'تقدم الصفحة',
+    home_tick1: 'السعر الدقيق لسيارتك', home_tick2: 'المدة المتوقعة لكل خدمة', home_tick3: 'احجز وقتك بدون اتصال', scroll_progress: 'تقدم الصفحة', motion_note: 'الحركات متوقفة لأن جهازك يطلب تقليل الحركة.', motion_on: 'شغّل الحركات',
     feat_t: 'المركز في جيبك', feat_track_t: 'تابع سيارتك لحظة بلحظة', feat_track_p: 'شريط تقدم ووقت متبقٍ وصور من الفريق، دون الحاجة للاتصال.',
     
     feat_ok_t: 'وافق على الإضافات من هاتفك', feat_ok_p: 'إن احتاجت سيارتك لعمل إضافي نرسل لك السعر والمدة لتوافق بضغطة.',
@@ -453,7 +453,7 @@
     chat_hours: 'Opening hours', chat_where: 'Find us:', chat_price: 'Prices depend on your car. Get an instant price:', chat_status: 'To follow your car:',
     chat_human: 'Reach us directly:', chat_dont_get: "I didn't quite get that. You can start over or call us.",
     home_quote_t: 'Know the price for your car in seconds', home_quote_p: 'Choose the make and model and we show the exact price and time for every service.',
-    home_tick1: 'The exact price for your car', home_tick2: 'Expected time for each service', home_tick3: 'Book your slot without calling', scroll_progress: 'Page progress',
+    home_tick1: 'The exact price for your car', home_tick2: 'Expected time for each service', home_tick3: 'Book your slot without calling', scroll_progress: 'Page progress', motion_note: 'Effects are off because your device asks for reduced motion.', motion_on: 'Play effects',
     feat_t: 'The garage in your pocket', feat_track_t: 'Follow your car live', feat_track_p: 'A progress bar, time left and photos from the team, with no phone call needed.',
     
     feat_ok_t: 'Approve extras from your phone', feat_ok_p: 'If your car needs extra work we send the price and time so you can approve in one tap.',

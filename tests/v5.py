@@ -83,4 +83,17 @@ with sync_playwright() as p:
     for i in range(5): g.append(pg.evaluate("getComputedStyle(document.querySelector('.hero__logo>img')).filter")); pg.wait_for_timeout(500)
     ok(len(set(g))>=3,'logo glow breathes (%d states)'%len(set(g)))
     b.close()
+# ---- device with "reduce motion" on: effects are off, but the page says so and one click turns them on
+with sync_playwright() as p:
+    b=p.chromium.launch(); c=b.new_context(viewport={'width':1122,'height':655},reduced_motion='reduce'); c.add_init_script("localStorage.setItem('hw_lang','\"en\"')"); pg=c.new_page()
+    pg.goto(B+'index.html',wait_until='commit'); pg.wait_for_selector('.motion-chip',timeout=8000)
+    ok(pg.locator('.hero__dust i').count()==0 and pg.evaluate("getComputedStyle(document.querySelector('.hero__logo>img')).animationName")=='none','reduced motion: effects are off and the logo is still')
+    ok(pg.is_visible('.motion-chip button'),'reduced motion: "Play effects" button is shown')
+    pg.screenshot(path='/tmp/a/chip.png')
+    pg.click('.motion-chip button'); pg.wait_for_selector('.hero__dust i',timeout=8000); pg.wait_for_timeout(1500)
+    ok(pg.locator('.hero__slides img').count()>=3 and pg.locator('.motion-chip').count()==0,'after clicking, photos and dust appear and the note goes away')
+    a=pg.evaluate("[...document.querySelectorAll('.hero__dust i')].slice(0,8).map(e=>e.getBoundingClientRect().y)"); pg.wait_for_timeout(1000); z=pg.evaluate("[...document.querySelectorAll('.hero__dust i')].slice(0,8).map(e=>e.getBoundingClientRect().y)")
+    ok(sum(1 for i in range(8) if abs(a[i]-z[i])>25)>=4,'after clicking, dust rises even though the device says reduce motion')
+    pg.reload(); pg.wait_for_selector('.hero__dust i',timeout=8000); ok(True,'choice is remembered after reload')
+    b.close()
 print('FAILS',[i for i,x in enumerate(res) if not x])
