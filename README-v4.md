@@ -89,7 +89,7 @@ After you publish: add the site to Google Search Console and submit `sitemap.xml
 - No VAT line: Kuwait has none. Payments are recorded in full (no part-payments or deposits yet).
 
 
-## V5.0 (build 3)
+## V5.0 (build 4)
 
 - **Back office tabs scroll**: when the tabs do not fit the screen they slide sideways with the mouse wheel, by dragging, with a finger or the thin gold bar; fading edges show there is more; the strip keeps its place when you click a tab.
 - **Cameras removed everywhere**: customer tracker, checkout consent box, staff board button, owner settings, store, config, backend schema (`camera_consent` column and `p_camera` argument), texts, styles and `js/camera.js`. Old browser data that still has camera fields is simply ignored.
@@ -98,3 +98,4 @@ After you publish: add the site to Google Search Console and submit `sitemap.xml
 - **Fixes**: gold bar over the shop results count (class clash with the staff badge), double box around the shop search, empty "About us" (now has default text, hides itself if the owner empties it), identical logo placeholders on cards (now use the category photo), hero numbers clipped on phones, quote block alignment.
 - Tests: new `tests/v5.py`. The old smoke test never switched language or theme (wrong storage key); fixed, so English and light mode are now really tested.
 - **Build 3**: hero motion made calmer and more premium. Removed the orbiting arc, speed streaks and drive-in. Now: slow drifting ambient light behind the car, soft blur-to-sharp arrival, gentle float, a warm shine through the lettering every few seconds, fine gold dust, pointer glow.
+- **Build 4**: hero has three clearly visible effects. (1) Cinematic: four car photos slowly zoom and cross-fade behind the logo (only while the built-in logo hero is used; a custom hero from the back office replaces it). (2) Interactive: the logo tilts in 3D toward the mouse with a glow following; on touch screens it sways by itself. (3) Alive: bright twinkling gold dust, a breathing glow and a clear shine across the logo. `tests/v5.py` now measures that each one really moves.

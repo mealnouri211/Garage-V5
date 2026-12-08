@@ -53,4 +53,34 @@ with sync_playwright() as p:
         ok(not errs,'%d %s: no console errors %s'%(w,lang,errs[:2]))
         c.close()
     b.close()
+
+# ---- motion must really move (measured, not eyeballed)
+with sync_playwright() as p:
+    b=p.chromium.launch(); c=b.new_context(viewport={'width':1280,'height':800}); c.add_init_script("localStorage.setItem('hw_lang','\"ar\"')"); pg=c.new_page()
+    pg.goto(B+'index.html',wait_until='commit'); pg.wait_for_selector('.hero__dust i',timeout=8000); pg.wait_for_timeout(2500)
+    pos=lambda: pg.evaluate("[...document.querySelectorAll('.hero__dust i')].slice(0,8).map(e=>{const r=e.getBoundingClientRect();return [r.x,r.y]})")
+    a=pos(); pg.wait_for_timeout(1000); z=pos()
+    moved=sum(1 for i in range(len(a)) if abs(a[i][1]-z[i][1])>25)
+    ok(moved>=4,'dust particles visibly rise (%d of 8 moved >25px in 1s)'%moved)
+    op=pg.evaluate("[...document.querySelectorAll('.hero__dust i')].filter(e=>parseFloat(getComputedStyle(e).opacity)>.3).length")
+    ok(op>=8,'dust is bright enough to see (%d particles above 30%% opacity)'%op)
+    ok(pg.locator('.hero__slides img').count()>=3,'cinematic photo slides built')
+    ops=[]
+    for i in range(7):
+        ops.append(pg.evaluate("[...document.querySelectorAll('.hero__slides img')].map(e=>+parseFloat(getComputedStyle(e).opacity).toFixed(1))")); pg.wait_for_timeout(1000)
+    lead=set(max(range(len(o)),key=lambda k:o[k]) for o in ops)
+    ok(len(lead)>=2,'background photos cross-fade (leading slide changed: %s)'%sorted(lead))
+    tf=lambda: pg.evaluate("getComputedStyle(document.querySelector('.hero__logo>img:not([style*=none])')||document.querySelector('.hero__logo>img')).transform")
+    h=pg.evaluate("(()=>{const r=document.querySelector('.hero').getBoundingClientRect();return [r.x,r.y,r.width,r.height]})()")
+    pg.mouse.move(h[0]+60,h[1]+h[3]/2); pg.wait_for_timeout(700); t1=pg.evaluate("[...document.querySelectorAll('.hero__logo>img')].map(e=>getComputedStyle(e).transform).join('|')")
+    pg.mouse.move(h[0]+h[2]-60,h[1]+h[3]/2); pg.wait_for_timeout(700); t2=pg.evaluate("[...document.querySelectorAll('.hero__logo>img')].map(e=>getComputedStyle(e).transform).join('|')")
+    ok(t1!=t2,'logo tilts toward the mouse')
+    sw=[pg.evaluate("getComputedStyle(document.querySelector('.hero__logo'),'::before').backgroundPosition")]
+    for i in range(6): pg.wait_for_timeout(600); sw.append(pg.evaluate("getComputedStyle(document.querySelector('.hero__logo'),'::before').backgroundPosition"))
+    ok(len(set(sw))>=3,'logo shine sweeps (%d different positions)'%len(set(sw)))
+    fl=set(pg.evaluate("getComputedStyle(document.querySelector('.hero__logo>img:not(.logo--light)')||document.querySelector('.hero__logo>img')).translate") for _ in range(1))
+    g=[]
+    for i in range(5): g.append(pg.evaluate("getComputedStyle(document.querySelector('.hero__logo>img')).filter")); pg.wait_for_timeout(500)
+    ok(len(set(g))>=3,'logo glow breathes (%d states)'%len(set(g)))
+    b.close()
 print('FAILS',[i for i,x in enumerate(res) if not x])
